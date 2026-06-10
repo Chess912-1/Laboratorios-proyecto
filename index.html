@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorios DCyT - Usuarios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Disponibilidad de Equipos</h1>
+      <p>Consulta el estado de los equipos en los laboratorios del DCyT</p>
+    </div>
+
+    <div class="glass-panel">
+      <h3>Filtros</h3>
+      <div class="filters-grid">
+        <div class="form-group">
+          <label>Laboratorio</label>
+          <select id="user_slLaboratorio">
+            <option value="">Todos</option>
+            <option value="Lab 1">Lab 1</option>
+            <option value="Lab 2">Lab 2</option>
+            <option value="Lab 3">Lab 3</option>
+            <option value="Lab 4">Lab 4</option>
+            <option value="Lab 5">Lab 5</option>
+            <option value="Lab 6">Lab 6</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Procesador</label>
+          <input type="text" id="user_inProcesador" placeholder="Ej. i7, Ryzen 5">
+        </div>
+        <div class="form-group">
+          <label>Memoria RAM</label>
+          <select id="user_slMemoria">
+            <option value="">Todas</option>
+            <option value="4GB">4 GB</option>
+            <option value="8GB">8 GB</option>
+            <option value="16GB">16 GB</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel">
+      <h3>Equipos</h3>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Lab</th>
+              <th>Mesón / Puesto</th>
+              <th>Especificaciones</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="user_tbEquipos">
+            <tr><td colspan="5" style="text-align: center;">Cargando equipos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="user_infoExtra" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+        <p style="margin: 0 0 10px 0;"><strong>Porcentaje de equipos dañados:</strong> <span id="user_lblPorcentaje">0.00</span>%</p>
+        <h4 style="margin: 0 0 10px 0;">Observaciones Registradas:</h4>
+        <ul id="user_lstObservaciones" style="margin: 0; padding-left: 20px; color: #a0aab2; font-size: 0.9rem;">
+          <li>No hay observaciones.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="tecnicos.html">Ir al Panel de Técnicos →</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import Cl_vUsuarios from "./dist/views/Cl_vUsuarios.js";
+    import Cl_cUsuarios from "./dist/controllers/Cl_cUsuarios.js";
+
+    const vista = new Cl_vUsuarios();
+    new Cl_cUsuarios(vista);
+  </script>
+</body>
+</html>

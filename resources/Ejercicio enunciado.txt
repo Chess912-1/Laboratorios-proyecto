@@ -1,0 +1,12 @@
+Laboratorios DCyT
+
+Control y registro de equipos en los 6 laboratorios del Centro de Computación._
+
+• *La Data:* Información del equipo (marca, procesador, memoria, ubicación) y su estado actual (*activo - reportado - en mantenimiento*).
+• *APP de Usuarios (Estudiantes/Profesores):* Permite visualizar los equipos disponibles y su estado para decidir a qué laboratorio ir. Incluye la opción de reportar fallas en equipos que aparecían como activos.
+• *APP de Técnicos:* Permite cargar la data inicial, visualizar el inventario usando filtros y actualizar el estado funcional de cada máquina según los reportes.
+
+*Diseño sugerido*: El laboratorio procesa equipos, almacenando para cada uno sus atributos relevantes.
+
+NUEVO REQUERIMIENTO 09/06:
+	- Dado un laboratorio, calcule el porcentaje de equipos dañados

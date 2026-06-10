@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorios DCyT - Técnicos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Panel de Técnicos</h1>
+      <p>Gestión y control de inventario de equipos</p>
+    </div>
+
+    <div class="glass-panel" id="panel-registro">
+      <h3>Registrar Equipo</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Laboratorio</label>
+          <select id="tech_inLaboratorio">
+            <option value="Lab 1">Lab 1</option>
+            <option value="Lab 2">Lab 2</option>
+            <option value="Lab 3">Lab 3</option>
+            <option value="Lab 4">Lab 4</option>
+            <option value="Lab 5">Lab 5</option>
+            <option value="Lab 6">Lab 6</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mesón</label>
+          <input type="text" id="tech_inMeson" placeholder="Ej. A, B, C">
+        </div>
+        <div class="form-group">
+          <label>Puesto</label>
+          <input type="number" id="tech_inPuesto" placeholder="N°">
+        </div>
+        <div class="form-group">
+          <label>Marca</label>
+          <input type="text" id="tech_inMarca" placeholder="Ej. Dell, HP">
+        </div>
+        <div class="form-group">
+          <label>Procesador</label>
+          <input type="text" id="tech_inProcesador" placeholder="Ej. i7, Ryzen 5">
+        </div>
+        <div class="form-group">
+          <label>Memoria RAM</label>
+          <select id="tech_inMemoria">
+            <option value="4GB">4 GB</option>
+            <option value="8GB">8 GB</option>
+            <option value="16GB">16 GB</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estado Inicial</label>
+          <select id="tech_inEstado">
+            <option value="activo">Activo</option>
+            <option value="reportado">Reportado</option>
+            <option value="en mantenimiento">En Mantenimiento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Observaciones</label>
+          <input type="text" id="tech_inObservaciones" placeholder="Detalles adicionales">
+        </div>
+      </div>
+      <div style="margin-top: 16px;">
+        <button id="tech_btnGuardar">Guardar Equipo</button>
+      </div>
+    </div>
+
+    <div class="glass-panel">
+      <h3>Inventario de Equipos</h3>
+      <div class="filters-grid" style="margin-bottom: 16px;">
+        <div class="form-group">
+          <label>Filtro Laboratorio</label>
+          <select id="tech_slFiltroLab">
+            <option value="">Todos</option>
+            <option value="Lab 1">Lab 1</option>
+            <option value="Lab 2">Lab 2</option>
+            <option value="Lab 3">Lab 3</option>
+            <option value="Lab 4">Lab 4</option>
+            <option value="Lab 5">Lab 5</option>
+            <option value="Lab 6">Lab 6</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Filtro Estado</label>
+          <select id="tech_slFiltroEstado">
+            <option value="">Todos</option>
+            <option value="activo">Activo</option>
+            <option value="reportado">Reportado</option>
+            <option value="en mantenimiento">En Mantenimiento</option>
+          </select>
+        </div>
+      </div>
+      
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ubicación</th>
+              <th>Hardware</th>
+              <th>Estado</th>
+              <th>Cambiar Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tech_tbEquipos">
+            <tr><td colspan="5" style="text-align: center;">Cargando inventario...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="tech_infoExtra" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+        <p style="margin: 0 0 10px 0;"><strong>Porcentaje de equipos dañados:</strong> <span id="tech_lblPorcentaje">0.00</span>%</p>
+        <h4 style="margin: 0 0 10px 0;">Observaciones Registradas:</h4>
+        <ul id="tech_lstObservaciones" style="margin: 0; padding-left: 20px; color: #a0aab2; font-size: 0.9rem;">
+          <li>No hay observaciones.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">← Ir a App de Usuarios</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import Cl_vTecnicos from "./dist/views/Cl_vTecnicos.js";
+    import Cl_cTecnicos from "./dist/controllers/Cl_cTecnicos.js";
+
+    const vista = new Cl_vTecnicos();
+    new Cl_cTecnicos(vista);
+  </script>
+</body>
+</html>
